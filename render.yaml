@@ -1,0 +1,42 @@
+# Render blueprint: one free web service (app + queue worker) and a free Postgres database.
+services:
+  - type: web
+    name: pixelforge-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Pixelforge Studio
+      - key: APP_URL
+        fromService:
+          type: web
+          name: pixelforge-studio
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: APP_SECRET
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: pixelforge-studio-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      # Set these two by hand from the Pixelforge dashboard.
+      - key: PIXELFORGE_API_KEY
+        sync: false
+      - key: PIXELFORGE_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: pixelforge-studio-db
+    plan: free

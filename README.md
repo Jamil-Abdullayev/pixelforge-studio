@@ -83,6 +83,12 @@ The queue worker is required: generations are submitted and polled on the queue.
 
 For webhooks to reach your machine, expose it with a tunnel (Expose, ngrok, Cloudflare Tunnel) and set the key's webhook URL to `https://<your-tunnel>/webhooks/pixelforge`. Without a tunnel everything still works, only slower: polling picks up the results.
 
+## Deployment
+
+The deployed copy runs on Render's free tier from `render.yaml`: one Docker container and a Postgres database. The free tier gives a single process, so `docker/start.sh` runs the migrations, starts a queue worker in the background and then serves the app with FrankenPHP. On a paid host I would run the worker as its own process.
+
+To deploy your own copy: create a Blueprint on Render from this repository, enter the Pixelforge API key and signing secret when asked, and set that key's webhook URL to `https://<your-app>.onrender.com/webhooks/pixelforge`.
+
 ## Tests
 
 ```bash
