@@ -19,6 +19,10 @@ RUN npm run build
 
 FROM dunglas/frankenphp:1-php8.4
 RUN install-php-extensions pdo_pgsql pcntl opcache intl
+
+# The binary ships with a capability for binding to ports below 1024. Hosts that
+# forbid privilege escalation refuse to run it, and we listen on a high port anyway.
+RUN setcap -r /usr/local/bin/frankenphp
 WORKDIR /app
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
