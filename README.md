@@ -4,6 +4,8 @@ My take-home for the Senior Product Engineer role at PromptEdit: a Laravel + Vue
 
 Both stretch goals are included: the admin report and credit balances.
 
+**Live:** https://pixelforge-studio-hmnb.onrender.com
+
 ## What it does
 
 - **Generate.** Write a prompt, pick a size and quality, add up to four reference image URLs. The price is shown before you submit: the expected price and the most it can cost.
@@ -86,6 +88,8 @@ For webhooks to reach your machine, expose it with a tunnel (Expose, ngrok, Clou
 ## Deployment
 
 The deployed copy runs on Render's free tier from `render.yaml`: one Docker container and a Postgres database. The free tier gives a single process, so `docker/start.sh` runs the migrations, starts a queue worker in the background and then serves the app with FrankenPHP. On a paid host I would run the worker as its own process.
+
+Free instances sleep after 15 minutes without traffic, so `.github/workflows/keepalive.yml` requests the health endpoint every ten minutes.
 
 To deploy your own copy: create a Blueprint on Render from this repository, enter the Pixelforge API key and signing secret when asked, and set that key's webhook URL to `https://<your-app>.onrender.com/webhooks/pixelforge`.
 

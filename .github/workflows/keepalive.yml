@@ -1,0 +1,16 @@
+name: keepalive
+
+# The deployed copy runs on a free instance that sleeps after 15 minutes without
+# traffic and then takes about a minute to wake. A request every ten minutes keeps
+# it awake, so webhooks are answered in time and the queue worker keeps running.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request the health endpoint
+        run: curl --silent --show-error --fail --max-time 90 --retry 2 https://pixelforge-studio-hmnb.onrender.com/up --output /dev/null
